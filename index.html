@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chamath Devmina, software engineer</title>
+<meta name="description" content="Chamath Devmina, software engineer in Colombo, Sri Lanka. Freelance on Fiverr and Contra. Login and roles, AI chat over documents, live features, APIs, and fixing apps that AI tools built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Launch-page voice: short lines, lots of room. Each app gets its own pinned scene where its real
+   recording plays as you scroll. Near-black stage that takes on each app's colour. */
+:root{--ink:#f5f5f7;--muted:#a1a1aa;--bg:#07070c;--line:#ffffff1f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;transition:background-color .6s}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(4vw,16px);background:#07070c99;backdrop-filter:saturate(180%) blur(16px);font-size:14px;color:#d2d2d7}
+.nav b{color:var(--ink)}
+.nav .menu{display:flex;gap:22px;margin-left:auto}
+.nav .menu a{text-decoration:none;color:#d2d2d7}.nav .menu a:hover{color:#fff}
+.nav .hire{background:var(--ink);color:#000;text-decoration:none;font-weight:600;padding:6px 14px;border-radius:999px}
+.sec{position:relative}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+/* hero */
+.hero h1{position:absolute;font-size:clamp(84px,19vw,300px);letter-spacing:-.06em;line-height:.85;margin:0;font-weight:800;text-align:center;will-change:transform,opacity}
+.hero .sub{position:absolute;top:calc(50% + clamp(70px,12vw,180px));width:100%;padding:0 6vw;text-align:center;color:#c7c7cc;font-size:clamp(18px,2vw,24px);font-weight:500;margin:0;text-wrap:balance}
+.hero .sub span{color:var(--muted)}
+/* services */
+.svc{padding:16vh max(6vw,18px) 14vh;max-width:1320px;margin:0 auto}
+.svc h2,.about h2{font-size:clamp(44px,7vw,104px);letter-spacing:-.05em;line-height:.92;margin:0 0 14px;font-weight:800}
+.svc .lede{color:#c7c7cc;max-width:36em;margin:0 0 7vh;font-size:clamp(17px,1.5vw,20px)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 220px;gap:28px;align-items:center;padding:26px 0;border-top:1px solid var(--line);text-decoration:none;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.row.in{opacity:1;transform:none}
+.row:last-of-type{border-bottom:1px solid var(--line)}
+.row h3{margin:0;font-size:clamp(26px,2.8vw,40px);letter-spacing:-.03em;line-height:1.05;font-weight:700}
+.row p{margin:0 0 12px;color:#c7c7cc;font-size:16px}
+.row .proof{font-size:14px;color:var(--c);font-weight:600}
+.row img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px;box-shadow:0 0 0 1px var(--line);transition:transform .35s}
+.row:hover img{transform:scale(1.04) rotate(-1deg)}
+.row:hover h3{color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:12.5px/1 "JetBrains Mono",monospace;padding:6px 9px;border-radius:6px;background:#ffffff12;color:#e4e4e7;box-shadow:inset 0 0 0 1px #ffffff14}
+.ship{margin-top:5vh;color:var(--muted);font-size:15px}
+.ship b{color:#e4e4e7;font-weight:500}
+/* app scenes */
+.scene{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(8px,1.6vh,18px);padding:64px max(4vw,16px) 84px;place-items:stretch}
+.mid{display:grid;place-items:center;min-height:0;min-width:0}
+.dev{width:var(--w,60vw);will-change:transform;transform-origin:50% 100%}
+.lid{background:#1d1d20;border-radius:clamp(12px,1.6vw,22px) clamp(12px,1.6vw,22px) 6px 6px;padding:clamp(8px,1vw,14px);box-shadow:inset 0 0 0 1px #3a3a3e,0 50px 120px -40px var(--glow,#000)}
+.lid canvas,.term{display:block;width:100%;aspect-ratio:16/10;border-radius:4px;background:#000}
+.base{height:clamp(10px,1.3vw,18px);margin:0 -7%;background:linear-gradient(#cfd0d6,#7f8088);border-radius:0 0 20px 20px;position:relative}
+.base::after{content:"";position:absolute;left:42%;right:42%;top:0;height:45%;background:#5f6068;border-radius:0 0 8px 8px}
+.head{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center;padding:0 6vw;will-change:transform,opacity}
+.head .n{color:var(--c);font-weight:600;font-size:clamp(16px,1.6vw,20px);margin:0 0 10px}
+.head h2{font-size:clamp(52px,9vw,140px);letter-spacing:-.05em;line-height:.9;margin:0;font-weight:800;text-wrap:balance}
+.head .d{color:#d4d4d8;font-size:clamp(17px,1.6vw,21px);max-width:30em;margin:22px auto 0;text-wrap:balance}
+.top{display:grid;justify-items:center;gap:8px;opacity:0;transition:opacity .4s}
+.top.on{opacity:1}
+.top .what{font-size:15px;color:#d4d4d8;text-align:center}
+.top .what b{color:var(--c);font-weight:600}
+.bot{display:grid;grid-template-columns:minmax(0,34em) minmax(0,22em);justify-content:space-between;gap:16px 32px;align-items:end}
+.notes{display:grid;align-items:end}
+.note{grid-area:1/1;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
+.note.on{opacity:1;transform:none}
+.note b{display:block;font-size:clamp(20px,2.1vw,30px);line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+.note span{color:#c7c7cc;font-size:16px}
+.side{display:grid;gap:12px;justify-items:end;text-align:right;opacity:0;transition:opacity .4s}
+.side.on{opacity:1}
+.side .did{font-size:14px;color:#c7c7cc}
+.side .did b{display:block;color:var(--ink);font-size:13px;font-weight:600;margin-bottom:2px}
+.links{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.links a{background:var(--c);color:#000;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;font-size:16px}
+.links a.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #ffffff55}
+.load{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);font-size:12px;color:var(--muted)}
+/* about */
+.about{padding:16vh max(6vw,18px);max-width:1320px;margin:0 auto;display:grid;grid-template-columns:280px minmax(0,1fr);gap:6vw;align-items:start}
+.photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px #000;position:sticky;top:90px}
+.about .bio{font-size:clamp(19px,1.7vw,23px);color:#e4e4e7;max-width:34em;margin:0 0 6vh}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw}
+.cols h3{margin:0 0 16px;font-size:15px;color:var(--muted);font-weight:600}
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.item b{display:block;font-size:18px;font-weight:600}
+.item span{color:#a1a1aa;font-size:15px}
+.ph{outline:1.5px dashed #fbbf24aa;outline-offset:3px;border-radius:3px}
+/* contact */
+.end{min-height:100vh;display:grid;place-content:center;text-align:center;padding:12vh 6vw}
+.end h2{font-size:clamp(60px,11vw,170px);letter-spacing:-.055em;line-height:.88;margin:0 0 22px;font-weight:800}
+.end p{color:#c7c7cc;max-width:32em;margin:0 auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta a{background:#fff;color:#000;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px}
+.cta a.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff55}
+.end .small{margin-top:26px;font-size:14px;color:var(--muted)}
+/* navigation helpers */
+.rail{position:fixed;right:max(1.6vw,10px);top:50%;transform:translateY(-50%);z-index:9;display:flex;flex-direction:column;gap:2px}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:5px 0;color:#ffffff70;font-size:13px;font-weight:500}
+.rail button i{width:8px;height:8px;border-radius:50%;background:currentColor;transition:transform .3s}
+.rail button span{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s}
+.rail:hover button span,.rail button:focus-visible span,.rail button.on span{opacity:1;transform:none}
+.rail button.on{color:#fff}.rail button.on i{transform:scale(1.5);background:var(--c,#fff)}
+.ctl{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;display:flex;gap:6px;padding:6px;border-radius:999px;background:#1c1c22cc;backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px #ffffff1f;transition:opacity .3s}
+.ctl.off{opacity:0;pointer-events:none}
+.ctl button{all:unset;cursor:pointer;height:38px;min-width:38px;padding:0 14px;border-radius:999px;display:grid;place-items:center;font-size:14px;font-weight:600;color:#fff}
+.ctl button:hover{background:#ffffff18}
+.ctl .play{background:#fff;color:#000;min-width:118px}.ctl .play:hover{background:#e6e6e6}
+.ctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1000px){.row{grid-template-columns:1fr 1fr}.row img{display:none}.bot{grid-template-columns:minmax(0,1fr) minmax(0,18em)}}
+@media(max-height:560px) and (min-width:761px){.top .what,.side .did,.honest{display:none}.scene{padding-top:56px}}
+@media(max-height:560px){.rail{display:none}}
+@media(max-height:440px){.note span{display:none}.chips{display:none}}
+@media(max-width:760px){
+  .nav .menu{display:none}
+  .scene{padding:60px 12px 80px}
+  .base{display:none}
+  .lid{padding:5px;border-radius:10px}
+  .bot{grid-template-columns:1fr}
+  .note span{font-size:15px}
+  .side{justify-items:start;text-align:left}
+  .side .did,.honest{display:none}
+  .links{justify-content:flex-start}
+  .top .what{display:none}
+  .chips span{font-size:11px;padding:5px 7px}
+  .rail{display:none}
+  .row{grid-template-columns:1fr;gap:12px}
+  .about{grid-template-columns:1fr}
+  .photo{max-width:260px;position:static}
+  .cols{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.note,.side,.top,.row{transition:none}.row{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="nav"><span><b>Chamath Devmina</b>, software engineer</span>
+  <span class="menu"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></span>
+  <a class="hire" href="#contact">Hire me</a></nav>
+<main id="main"></main>
+<div class="rail" id="rail" aria-label="Sections"></div>
+<div class="ctl" id="ctl" role="group" aria-label="Move between apps">
+  <button id="prev" aria-label="Previous app"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button id="play" class="play">Play this app</button>
+  <button id="next" aria-label="Next app"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<script src="apps.js"></script>
+<script>
+{
+/* SERVICES: what a client can hire me for, each proven by an app further down. */
+const SERVICES=[
+ {t:'Login and user roles',d:'Google sign-in, admin pages, and roles checked on the server so a hidden button is never the only lock.',k:['Next.js','Auth.js','OAuth 2.0','OpenID Connect','Spring Security'],p:['gatehouse','authflow']},
+ {t:'AI chat over your documents',d:'A chatbot that answers only from your own files and shows the sentence each answer came from.',k:['Claude API','Citations','Search (BM25)','Next.js','Streaming'],p:['docchat']},
+ {t:'Fixing an app an AI tool built',d:'Your app looks finished but anyone can open the admin page or the data lives in the browser. I find the holes and rebuild it properly.',k:['Next.js','Postgres','Drizzle','Auth.js','Security review'],p:['slotted']},
+ {t:'Live, real-time features',d:'Seats, stock or status that update for everyone at once, with holds that expire on their own.',k:['Socket.io','Redis','Express','MongoDB','React'],p:['frontrow']},
+ {t:'APIs and recommendations',d:'Documented REST APIs, API keys for other stores to plug in, and ML scoring that re-sorts a shop per shopper.',k:['Express','FastAPI','OpenAPI','Sentence Transformers','Auth0'],p:['tapiro']},
+];
+/* APPS: n name, d one-line description, h headline, did what I did, s tech, notes [time, title, body], l links. */
+const APPS=[
+ {id:'frontrow',n:'Front Row',d:'A cinema booking site where seats update live for everyone.',h:'Seats that update live.',c:'#f5c04a',bg:'#120818',glow:'#6a2fa8',
+  did:'Built the React site and the Express API, with live seat holds in Redis and Socket.io. Deployed on Azure.',
+  s:['React','Express','Socket.io','Redis','MongoDB','OpenAPI','Azure'],
+  notes:[[0,'Try it without signing up.','One click logs you in as the demo user.'],[.25,'Pick a film and a showtime.','Listings, showtimes and prices all come from the API.'],[.66,'Choose a seat and everyone sees it.','It\'s held for you for 10 minutes, and other people watching the same show see it go grey right away.']],
+  l:[['Open Front Row','https://icy-ground-0b3348300.3.azurestaticapps.net']]},
+ {id:'docchat',n:'Doc chat',d:'An AI support chatbot that answers only from a company\'s own documents.',h:'Answers with receipts.',c:'#8be0a0',bg:'#06110a',glow:'#1f6b3a',
+  did:'Built the chat, the document search and the citation view. Runs on a small budget with rate limits and bot checks.',
+  s:['Next.js','Claude API','Citations','BM25 search','Streaming','Vercel'],
+  notes:[[0,'Five support documents, one question box.','Ask in plain words, or pick a suggested question.'],[.32,'It only answers from these.','If the documents don\'t cover a question, it says so instead of guessing.'],[.62,'Each claim points at a sentence.','Click a number in an answer and the source opens right here, highlighted.']],
+  l:[['Open doc chat','https://doc-chat-black.vercel.app']]},
+ {id:'tapiro',n:'Tapiro',d:'A recommendation service that online shops plug into to sort products per shopper.',h:'A shop that sorts itself.',c:'#4fd1c5',bg:'#04110f',glow:'#126b62',
+  did:'Built the API, the store dashboard, the ML service and a demo shop (Mercato) that uses it.',
+  s:['React','Express','FastAPI','Sentence Transformers','MongoDB','Redis','Auth0','Azure'],
+  notes:[[0,'A shopper browses Mercato.','Mercato is a demo shop wired to Tapiro.'],[.2,'Six months of shopping, in one click.','The shop sends purchases and searches to Tapiro.'],[.5,'The shop re-sorts itself.','Tapiro scores what this shopper likes and the shop puts that first.'],[.68,'The shopper stays in control.','A panel shows every score the shop was given, and they can turn sharing off.']],
+  l:[['Open Tapiro','https://black-coast-091610900.5.azurestaticapps.net'],['Open the shop','https://witty-smoke-02de6bd00.6.azurestaticapps.net']]},
+ {id:'gatehouse',n:'Gatehouse',d:'A working example of Google sign-in with user roles for Next.js.',h:'Sign-in that holds up.',c:'#7c95ff',bg:'#060a1c',glow:'#2f4bc2',
+  did:'Built the sign-in flow, roles and admin page, and a walkthrough that explains each step.',
+  s:['Next.js','Auth.js','Google OAuth','Vercel'],
+  notes:[[0,'Sign in with Google.','Accounts with an unverified email are turned away.'],[.25,'Five steps between the click and the dashboard.','Each one explained, with the file it lives in.'],[.62,'No account, no admin page.','Signed-out visitors are sent to sign in. Signed-in members without the role get a proper "not allowed" page.']],
+  l:[['Open Gatehouse','https://gatehouse-nextjs.vercel.app']]},
+ {id:'slotted',n:'Slotted',d:'A pottery class booking app shown twice: once with the mistakes AI app builders tend to make, then rebuilt properly.',h:'An AI-built app, rebuilt.',c:'#ff9a6b',bg:'#160b06',glow:'#a3471d',
+  did:'Wrote a "before" version with the security holes AI app builders often leave, then rebuilt it with a real backend and wrote up every fix.',
+  s:['Next.js','Auth.js','Drizzle','Postgres','Vercel'],
+  notes:[[0,'Before: it looks finished.','The kind of app AI builders produce in an afternoon.'],[.22,'But anyone can open the admin page.','Your role was stored in the browser, and passwords were shipped inside the site\'s code.'],[.45,'After: rebuilt properly.','Roles are checked on the server for every request, and classes can\'t be overbooked.'],[.68,'Every fix, written down.','What was wrong, how to see it yourself, and the code that fixes it.']],
+  l:[['Open the rebuilt app','https://slotted-studio.vercel.app'],['See the before','https://slotted-before.vercel.app']]},
+ {id:'authflow',n:'authflow-lab',d:'An interactive guide that shows what really happens during a "Sign in" click.',h:'Every request of a login.',c:'#c3a6ff',bg:'#0c0a1c',glow:'#5b3bb5',
+  did:'Built the Spring Boot app, connected it to two identity providers and drew each step as a diagram.',
+  s:['Spring Boot','Java 21','OAuth 2.0','Asgardeo','Keycloak','Azure'],
+  notes:[[0,'Eleven requests make one login.','Drawn as a diagram, from your click to the dashboard.'],[.3,'Step through each one.','Click any arrow to see what was sent and why.'],[.75,'See what the login hands back.','Each token decoded line by line on the next page.']],
+  l:[['Open authflow-lab','https://authflow-lab.victoriousisland-2e8537b5.southeastasia.azurecontainerapps.io']]},
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byId=Object.fromEntries(APPS.map(a=>[a.id,a]));
+const chips=list=>`<div class="chips">${list.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
+const main=document.getElementById('main');
+main.innerHTML=`<section class="sec hero" data-k="hero" style="height:150vh"><div class="pin">
+  <h1 id="name">Chamath.</h1><p class="sub" id="sub">I'm a software engineer in Colombo. I build full-stack web apps and put them live. <span>Six of them below, recorded as they run.</span></p></div></section>
+<section class="svc" id="work"><h2>What I can build for you.</h2>
+  <p class="lede">Each of these is something I've already built and shipped. Click one to watch it work.</p>
+  ${SERVICES.map(s=>{const a=byId[s.p[0]];return `<a class="row" href="#app-${a.id}" data-go="${a.id}" style="--c:${a.c}">
+    <h3>${esc(s.t)}</h3><div><p>${esc(s.d)}</p>${chips(s.k)}<p class="proof" style="margin:12px 0 0">See it in ${s.p.map(id=>byId[id].n).join(' and ')}</p></div>
+    <img src="vid/${a.id}.webp" alt="" loading="lazy"></a>`}).join('')}
+  <p class="ship">Shipped on <b>Azure</b>, <b>Vercel</b> and <b>Cloudflare</b>, with <b>GitHub Actions</b> for checks and deploys, and <b>Docker</b> where it fits.</p>
+</section>`+
+ APPS.map(a=>`<section class="sec app" id="app-${a.id}" data-k="${a.id}" style="height:280vh;--c:${a.c};--glow:${a.glow}"><div class="pin scene">
+  <div class="head"><div><p class="n">${a.n}</p><h2>${esc(a.h)}</h2><p class="d">${esc(a.d)}</p></div></div>
+  <div class="top"><p class="what" style="margin:0"><b>${a.n}:</b> ${esc(a.d)}</p>${chips(a.s)}</div>
+  <div class="mid"><div class="dev"><div class="lid"><canvas width="960" height="600" role="img" aria-label="${esc(a.n)} screen recording, scrubbed by scrolling"></canvas></div><div class="base"></div></div></div>
+  <div class="bot"><div class="notes">${a.notes.map(([t,b,s])=>`<div class="note" data-t="${t}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>
+  <div class="side"><p class="did" style="margin:0"><b>What I did</b>${esc(a.did)}</p>
+    <div class="links">${a.l.map(([t,u],i)=>`<a class="${i?'alt':''}" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div></div>
+  <div class="load"></div></div></section>`).join('')+
+`<section class="about" id="about">
+  <img class="photo" src="img/chamath.webp" alt="Chamath Devmina" width="720" height="900" loading="lazy">
+  <div><h2>About me.</h2>
+    <p class="bio">I'm Chamath Devmina, a software engineer in Colombo, Sri Lanka. I graduated with first class honours in Software Engineering from the University of Plymouth, built identity services for Asgardeo during my internship at WSO2, and now teach web and mobile development at weekends. I take on freelance projects through Fiverr and Contra.</p>
+    <div class="cols">
+      <div><h3>Experience</h3>
+        <div class="item"><b>Freelance developer, Fiverr and Contra</b><span>Web apps, login and roles, AI chat, fixes for AI-built apps</span></div>
+        <div class="item"><b>Visiting Lecturer (Weekends), NEXT Campus (London Metropolitan University)</b><span>Jul 2026 to now. Data and Web Development, and Mobile Applications (Android)</span></div>
+        <div class="item"><b>Software Engineer Intern, WSO2</b><span>Oct 2025 to Apr 2026. Asgardeo identity platform: Java, Spring Boot, OAuth2, OIDC, Azure and Kubernetes</span></div>
+        <div class="item"><b>Software Engineer Intern, iLabs</b><span>Aug 2024 to Jan 2025. Next.js marketplace: page speed, SEO, mobile layout, multi-language content</span></div></div>
+      <div><h3>Education</h3>
+        <div class="item"><b>BSc (Hons) Software Engineering, University of Plymouth</b><span>2022 to 2025. First class honours, valedictorian</span></div>
+        <div class="item"><b>Foundation Programme in Computing, NSBM</b><span>2021 to 2022. GPA 4.0</span></div>
+        <div class="item"><b>GCE Ordinary Level, Royal College, Colombo</b><span>2020</span></div>
+        <div class="item"><b>In progress</b><span>Microsoft SC-300 (Identity and Access Administrator) and AZ-104 (Azure Administrator)</span></div>
+        <div class="item"><b>Based in Colombo</b><span>UTC+5:30. English (IELTS 8.0) and Sinhala</span></div></div>
+    </div></div></section>
+<section class="end" id="contact"><div>
+  <h2>Your app next.</h2>
+  <p>Login and roles, APIs, live features, AI chat over your documents, or a rescue for an app that AI tools got halfway there. Hire me on Fiverr or Contra, or get in touch directly about a job.</p>
+  <div class="cta"><a class="ph" href="#">Hire me on Fiverr</a><a class="alt ph" href="#">Hire me on Contra</a><a class="alt" href="mailto:chamathdewmina25@gmail.com">Email me</a><a class="alt" href="https://www.linkedin.com/in/chamath-devmina" target="_blank" rel="noopener">LinkedIn</a><a class="alt" href="https://github.com/CDevmina" target="_blank" rel="noopener">GitHub</a><a class="alt" href="Chamath-Devmina-CV.pdf" target="_blank" rel="noopener">View my CV</a></div>
+</div></section>`;
+
+
+/* size each laptop to whatever room the middle row has, so it never runs into the text */
+function fit(){document.querySelectorAll('.mid').forEach(m=>{const w=m.clientWidth,h=m.clientHeight,small=innerWidth<=760;
+  const chrome=small?10:Math.min(28,w*.02)+ (small?0:Math.min(18,w*.013));// lid padding and base height
+  const byH=(h-chrome)*1.6,max=small?w:Math.min(w*.78,1000);m.firstElementChild.style.setProperty('--w',Math.max(120,Math.min(max,byH))+'px')})}
+addEventListener('resize',fit);
+/* reveal the service rows as they scroll in */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.row').forEach(r=>io.observe(r));
+
+const secs=[...document.querySelectorAll('.sec')];
+const st=new Map();
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)},lerp=(a,b,t)=>a+(b-a)*t;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function prog(s){const r=s.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))}
+let lastBg='#07070c';
+function frame(){
+  const vh=innerHeight;let bg='#07070c';
+  for(const s of secs){const r=s.getBoundingClientRect();
+    const k=s.dataset.k,a=byId[k];if(a&&r.top<vh*.6&&r.bottom>vh*.4)bg=a.bg;
+    if(r.bottom<-vh||r.top>vh*2)continue;
+    const target=prog(s);const o=st.get(s)||{cur:target};o.cur=reduce?target:lerp(o.cur,target,.2);st.set(s,o);const p=o.cur;
+    if(k==='hero'){const n=ss(0,.6,p),name=document.getElementById('name');name.style.transform=`scale(${1-.5*n}) translateY(${-n*10}vh)`;name.style.opacity=1-ss(.35,.8,p);
+      document.getElementById('sub').style.opacity=1-ss(.1,.5,p);continue}
+    if(!a)continue;
+    const head=s.querySelector('.head'),dev=s.querySelector('.dev');
+    const hOut=ss(.06,.14,p);head.style.opacity=1-hOut;head.style.transform=`translateY(${-hOut*8}vh) scale(${1-hOut*.08})`;
+    const rise=ss(.05,.18,p);
+    dev.style.transform=`perspective(1600px) translateY(${(1-rise)*60}vh) rotateX(${(1-rise)*28}deg) scale(${lerp(.82,1,rise)})`;
+    dev.style.opacity=ss(.04,.1,p);
+    const fp=clamp((p-.18)/.72);
+    let loading='';
+    {const v=s.querySelector('canvas'),clip=loadClip(a.id,v);seekTo(v,clip,fp);
+      loading=clip.err?'The recording did not load.':clip.got>=clip.n*.3?'':`Loading the recording ${Math.round(clip.pct*100)}%`}
+    s.querySelectorAll('.note').forEach((nEl,i,all)=>{const t=+nEl.dataset.t,tn=i+1<all.length?+all[i+1].dataset.t:2;nEl.classList.toggle('on',fp>=t&&fp<tn&&p>.15)});
+    s.querySelector('.side').classList.toggle('on',p>.78);s.querySelector('.top').classList.toggle('on',p>.16);
+    const ld=s.querySelector('.load');if(ld.textContent!==loading)ld.textContent=loading;
+  }
+  if(bg!==lastBg){document.body.style.backgroundColor=bg;lastBg=bg}
+  tick();requestAnimationFrame(frame)}
+
+/* ---------- getting around ---------- */
+const appSecs=secs.filter(s=>byId[s.dataset.k]);
+const rail=document.getElementById('rail'),ctl=document.getElementById('ctl'),playBtn=document.getElementById('play');
+rail.innerHTML=`<button data-go="work"><span>What I build</span><i></i></button>`+APPS.map(a=>`<button data-go="${a.id}" style="--c:${a.c}"><span>${a.n}</span><i></i></button>`).join('')+`<button data-go="about"><span>About</span><i></i></button><button data-go="contact"><span>Contact</span><i></i></button>`;
+const startOf=s=>s.offsetTop+(s.offsetHeight-innerHeight)*.21, endOf=s=>s.offsetTop+(s.offsetHeight-innerHeight)*.92;
+let anim=null;
+function stop(){if(anim){cancelAnimationFrame(anim.id);anim=null;playBtn.textContent='Play this app'}}
+function glide(to,ms,opt={}){stop();const from=scrollY,t0=performance.now(),dur=reduce?0:ms,a={play:!!opt.play};
+  const step=now=>{const k=dur?Math.min(1,(now-t0)/dur):1;const e=opt.linear?k:k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    scrollTo(0,from+(to-from)*e);if(k<1)a.id=requestAnimationFrame(step);else{anim=null;playBtn.textContent='Play this app';opt.done&&opt.done()}};
+  a.id=requestAnimationFrame(step);anim=a;if(a.play)playBtn.textContent='Pause'}
+function current(){const mid=scrollY+innerHeight/2;let i=-1;appSecs.forEach((s,j)=>{if(mid>=s.offsetTop)i=j});
+  if(i>=0&&mid>appSecs[i].offsetTop+appSecs[i].offsetHeight)i=appSecs.length;return i}
+function go(i){if(i<0)return glide(document.getElementById('work').offsetTop-40,800);if(i>=appSecs.length)return glide(document.getElementById('about').offsetTop-40,900);glide(startOf(appSecs[i]),900)}
+function goTo(key){const i=APPS.findIndex(a=>a.id===key);if(i>=0)return go(i);const el=document.getElementById(key);if(el)glide(el.offsetTop-40,900)}
+playBtn.onclick=()=>{if(anim&&anim.play){stop();return}
+  let i=Math.min(Math.max(current(),0),appSecs.length-1);const s=appSecs[i];
+  const run=()=>glide(endOf(s),Math.max(2500,(endOf(s)-scrollY)/innerHeight*4800),{linear:true,play:true});
+  if(scrollY<startOf(s)-40||scrollY>endOf(s)-40)glide(startOf(s),700,{done:run});else run()};
+document.getElementById('next').onclick=()=>go(current()+1);
+document.getElementById('prev').onclick=()=>{const i=current(),s=appSecs[i];if(s&&scrollY>startOf(s)+60)go(i);else go(i-1)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();goTo(b.dataset.go)}});
+document.querySelectorAll('.nav a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goTo(a.getAttribute('href').slice(1))}));
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||/input|textarea/i.test(e.target.tagName))return;
+  if(e.key==='j'||e.key==='ArrowRight'){e.preventDefault();document.getElementById('next').click()}
+  else if(e.key==='k'||e.key==='ArrowLeft'){e.preventDefault();document.getElementById('prev').click()}});
+['wheel','touchstart'].forEach(ev=>addEventListener(ev,stop,{passive:true}));
+let lastOn='';
+function tick(){const i=current(),mid=scrollY+innerHeight/2;
+  let key=i>=0&&i<appSecs.length?appSecs[i].dataset.k:'';
+  if(!key){for(const id of ['work','about','contact']){const el=document.getElementById(id);if(mid>=el.offsetTop&&mid<el.offsetTop+el.offsetHeight)key=id}}
+  ctl.classList.toggle('off',!(i>=0&&i<appSecs.length));
+  if(key===lastOn)return;lastOn=key;
+  rail.querySelectorAll('button').forEach(b=>{const on=b.dataset.go===key;b.classList.toggle('on',on);b.toggleAttribute('aria-current',on)})}
+fit();setTimeout(fit,300);document.fonts&&document.fonts.ready.then(fit);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
