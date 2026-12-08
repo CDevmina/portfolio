@@ -154,32 +154,32 @@ const SERVICES=[
 ];
 /* APPS: n name, d one-line description, h headline, did what I did, s tech, notes [time, title, body], l links. */
 const APPS=[
- {id:'frontrow',n:'Front Row',d:'A cinema booking site where seats update live for everyone.',h:'Seats that update live.',c:'#f5c04a',bg:'#120818',glow:'#6a2fa8',
+ {id:'frontrow',n:'Front Row',d:'A cinema ticket site where two people can never buy the same seat. Pick one and everyone else watching that show sees it taken straight away.',h:'No double-booked seats.',c:'#f5c04a',bg:'#120818',glow:'#6a2fa8',
   did:'Built the React site and the Express API, with live seat holds in Redis and Socket.io. Deployed on Azure.',
   s:['React','Express','Socket.io','Redis','MongoDB','OpenAPI','Azure'],
-  notes:[[0,'Try it without signing up.','One click logs you in as the demo user.'],[.25,'Pick a film and a showtime.','Listings, showtimes and prices all come from the API.'],[.66,'Choose a seat and everyone sees it.','It\'s held for you for 10 minutes, and other people watching the same show see it go grey right away.']],
+  notes:[[0,'Try it without signing up.','One click logs you in as a demo customer.'],[.25,'Pick a film and a showtime.','The same as any cinema site so far.'],[.66,'Choose a seat and it\'s yours for 10 minutes.','Anyone else looking at the same show sees it go grey at that moment, so nobody pays for a seat that\'s already gone.']],
   l:[['Open Front Row','https://icy-ground-0b3348300.3.azurestaticapps.net']]},
- {id:'docchat',n:'Doc chat',d:'An AI support chatbot that answers only from a company\'s own documents.',h:'Answers with receipts.',c:'#8be0a0',bg:'#06110a',glow:'#1f6b3a',
+ {id:'docchat',n:'Doc chat',d:'A help-desk chatbot that answers customers from a company\'s own manuals and policies, and shows the exact line each answer came from.',h:'Answers with receipts.',c:'#8be0a0',bg:'#06110a',glow:'#1f6b3a',
   did:'Built the chat, the document search and the citation view. Runs on a small budget with rate limits and bot checks.',
   s:['Next.js','Claude API','Citations','BM25 search','Streaming','Vercel'],
   notes:[[0,'Five support documents, one question box.','Ask in plain words, or pick a suggested question.'],[.32,'It only answers from these.','If the documents don\'t cover a question, it says so instead of guessing.'],[.62,'Each claim points at a sentence.','Click a number in an answer and the source opens right here, highlighted.']],
   l:[['Open doc chat','https://doc-chat-black.vercel.app']]},
- {id:'tapiro',n:'Tapiro',d:'A recommendation service that online shops plug into to sort products per shopper.',h:'A shop that sorts itself.',c:'#4fd1c5',bg:'#04110f',glow:'#126b62',
+ {id:'tapiro',n:'Tapiro',d:'Online shops show everyone the same products. Tapiro learns what each shopper likes and puts those first, and the shopper decides what gets shared.',h:'A shop that knows what you like.',c:'#4fd1c5',bg:'#04110f',glow:'#126b62',
   did:'Built the API, the store dashboard, the ML service and a demo shop (Mercato) that uses it.',
   s:['React','Express','FastAPI','Sentence Transformers','MongoDB','Redis','Auth0','Azure'],
-  notes:[[0,'A shopper browses Mercato.','Mercato is a demo shop wired to Tapiro.'],[.2,'Six months of shopping, in one click.','The shop sends purchases and searches to Tapiro.'],[.5,'The shop re-sorts itself.','Tapiro scores what this shopper likes and the shop puts that first.'],[.68,'The shopper stays in control.','A panel shows every score the shop was given, and they can turn sharing off.']],
+  notes:[[0,'A shopper opens Mercato, a demo shop.','At first they see the same products as everyone else.'],[.2,'They shop for a while.','Here, six months of buying and searching, sped up into one click.'],[.5,'The shop reorders itself for them.','Things this shopper tends to buy move to the top. Another shopper would see a different order.'],[.68,'The shopper stays in charge.','They can see exactly what the shop was told about them, and switch it off.']],
   l:[['Open Tapiro','https://black-coast-091610900.5.azurestaticapps.net'],['Open the shop','https://witty-smoke-02de6bd00.6.azurestaticapps.net']]},
- {id:'gatehouse',n:'Gatehouse',d:'A working example of Google sign-in with user roles for Next.js.',h:'Sign-in that holds up.',c:'#7c95ff',bg:'#060a1c',glow:'#2f4bc2',
+ {id:'gatehouse',n:'Gatehouse',d:'"Sign in with Google" for a website, plus a members area and an admin area that only the right people can get into.',h:'Login, done properly.',c:'#7c95ff',bg:'#060a1c',glow:'#2f4bc2',
   did:'Built the sign-in flow, roles and admin page, and a walkthrough that explains each step.',
   s:['Next.js','Auth.js','Google OAuth','Vercel'],
-  notes:[[0,'Sign in with Google.','Accounts with an unverified email are turned away.'],[.25,'Five steps between the click and the dashboard.','Each one explained, with the file it lives in.'],[.62,'No account, no admin page.','Signed-out visitors are sent to sign in. Signed-in members without the role get a proper "not allowed" page.']],
+  notes:[[0,'One button: Sign in with Google.','No passwords for you to store, and fake or unverified accounts are turned away.'],[.25,'Every step is explained on the page.','So a team can see how it works and reuse it in their own app.'],[.62,'The admin area is really locked.','Typing the address doesn\'t get you in. The server checks who you are on every visit.']],
   l:[['Open Gatehouse','https://gatehouse-nextjs.vercel.app']]},
  {id:'slotted',n:'Slotted',d:'A pottery class booking app shown twice: once with the mistakes AI app builders tend to make, then rebuilt properly.',h:'An AI-built app, rebuilt.',c:'#ff9a6b',bg:'#160b06',glow:'#a3471d',
   did:'Wrote a "before" version with the security holes AI app builders often leave, then rebuilt it with a real backend and wrote up every fix.',
   s:['Next.js','Auth.js','Drizzle','Postgres','Vercel'],
   notes:[[0,'Before: it looks finished.','The kind of app AI builders produce in an afternoon.'],[.22,'But anyone can open the admin page.','Your role was stored in the browser, and passwords were shipped inside the site\'s code.'],[.45,'After: rebuilt properly.','Roles are checked on the server for every request, and classes can\'t be overbooked.'],[.68,'Every fix, written down.','What was wrong, how to see it yourself, and the code that fixes it.']],
   l:[['Open the rebuilt app','https://slotted-studio.vercel.app'],['See the before','https://slotted-before.vercel.app']]},
- {id:'authflow',n:'authflow-lab',d:'An interactive guide that shows what really happens during a "Sign in" click.',h:'Every request of a login.',c:'#c3a6ff',bg:'#0c0a1c',glow:'#5b3bb5',
+ {id:'authflow',n:'authflow-lab',d:'An interactive guide to what happens behind a "Sign in" button, drawn step by step, for developers learning how logins work.',h:'Every request of a login.',c:'#c3a6ff',bg:'#0c0a1c',glow:'#5b3bb5',
   did:'Built the Spring Boot app, connected it to two identity providers and drew each step as a diagram.',
   s:['Spring Boot','Java 21','OAuth 2.0','Asgardeo','Keycloak','Azure'],
   notes:[[0,'Eleven requests make one login.','Drawn as a diagram, from your click to the dashboard.'],[.3,'Step through each one.','Click any arrow to see what was sent and why.'],[.75,'See what the login hands back.','Each token decoded line by line on the next page.']],
@@ -190,7 +190,7 @@ const byId=Object.fromEntries(APPS.map(a=>[a.id,a]));
 const chips=list=>`<div class="chips">${list.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
 const main=document.getElementById('main');
 main.innerHTML=`<section class="sec hero" data-k="hero" style="height:150vh"><div class="pin">
-  <h1 id="name">Chamath.</h1><p class="sub" id="sub">I'm a software engineer in Colombo. I build full-stack web apps and put them live. <span>Six of them below, recorded as they run.</span></p></div></section>
+  <h1 id="name">Chamath.</h1><p class="sub" id="sub">I'm a software engineer in Colombo. I build full-stack web apps and put them live. <span>Scroll down to check out my work :)</span></p></div></section>
 <section class="svc" id="work"><h2>What I can build for you.</h2>
   <p class="lede">Each of these is something I've already built and shipped. Click one to watch it work.</p>
   ${SERVICES.map(s=>{const a=byId[s.p[0]];return `<a class="row" href="#app-${a.id}" data-go="${a.id}" style="--c:${a.c}">
@@ -226,7 +226,7 @@ main.innerHTML=`<section class="sec hero" data-k="hero" style="height:150vh"><di
 <section class="end" id="contact"><div>
   <h2>Your app next.</h2>
   <p>Login and roles, APIs, live features, AI chat over your documents, or a rescue for an app that AI tools got halfway there. Hire me on Fiverr or Contra, or get in touch directly about a job.</p>
-  <div class="cta"><a href="https://www.fiverr.com/haphazardargon" target="_blank" rel="noopener">Hire me on Fiverr</a><a class="alt" href="https://contra.com/chamath_devmina_uporza47" target="_blank" rel="noopener">Hire me on Contra</a><a class="alt" href="mailto:chamathdewmina25@gmail.com">Email me</a><a class="alt" href="https://www.linkedin.com/in/chamath-devmina" target="_blank" rel="noopener">LinkedIn</a><a class="alt" href="https://github.com/CDevmina" target="_blank" rel="noopener">GitHub</a><a class="alt" href="Chamath-Devmina-CV.pdf" target="_blank" rel="noopener">View my CV</a></div>
+  <div class="cta"><a href="https://www.fiverr.com/haphazardargon" target="_blank" rel="noopener">Hire me on Fiverr</a><a class="alt" href="https://contra.com/chamath_devmina_uporza47" target="_blank" rel="noopener">Hire me on Contra</a><a class="alt" href="mailto:chamathdewmina25@gmail.com">Email me</a><a class="alt" href="https://www.linkedin.com/in/chamath-devmina" target="_blank" rel="noopener">LinkedIn</a><a class="alt" href="https://github.com/CDevmina" target="_blank" rel="noopener">GitHub</a></div>
 </div></section>`;
 
 
