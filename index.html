@@ -190,7 +190,7 @@ main.innerHTML=`<section class="sec hero" data-k="hero" style="height:150vh"><di
   <p class="lede">Each of these is something I've already built and shipped. Click one to watch it work.</p>
   ${SERVICES.map(s=>{const a=byId[s.p[0]];return `<a class="row" href="#app-${a.id}" data-go="${a.id}" style="--c:${a.c}">
     <h3>${esc(s.t)}</h3><div><p>${esc(s.d)}</p>${chips(s.k)}<p class="proof" style="margin:12px 0 0">See it in ${s.p.map(id=>byId[id].n).join(' and ')}</p></div>
-    <img src="vid/${a.id}.webp" alt="" loading="lazy"></a>`}).join('')}
+    <img src="vid/${a.id}.webp?v=${CLIPV[a.id]}" alt="" loading="lazy"></a>`}).join('')}
   <p class="ship">Shipped on <b>Azure</b>, <b>Vercel</b> and <b>Cloudflare</b>, with <b>GitHub Actions</b> for checks and deploys, and <b>Docker</b> where it fits.</p>
 </section>`+
  APPS.map(a=>`<section class="sec app" id="app-${a.id}" data-k="${a.id}" style="height:${a.hv||280}vh;--c:${a.c};--glow:${a.glow}"><div class="pin scene">
