@@ -148,9 +148,10 @@ private DefaultOAuth2AuthorizationRequestResolver pkceResolver(ClientRegistratio
    others fill in between. Scrolling always draws the nearest frame that has arrived, so the
    picture keeps moving while the rest loads. Nothing ever waits on a video seek.
    Only the three most recently watched clips stay in memory. */
+window.CLIPV={"docchat": "ce92e372", "frontrow": "20b09f93", "login": "4cfc0b5a", "slotted": "5dd3374e", "tapiro": "3ed14517"};
 window.FRAMES={"docchat": 146, "frontrow": 150, "login": 299, "slotted": 150, "tapiro": 150};
 window.loadClip=(()=>{const ORDER=[0,2,1,3],KEEP=3,clips={};let queue=[],busy=0;
-  async function pack(c,k){const j=await (await fetch(`seq/${c.id}-${k}.json`)).json();
+  async function pack(c,k){const j=await (await fetch(`seq/${c.id}-${k}.json?v=${CLIPV[c.id]}`)).json();
     await Promise.all(j.frames.map((b64,r)=>{const i=j.first+r*j.step,img=new Image();img.src='data:image/webp;base64,'+b64;
       return img.decode().then(()=>{if(c.gone)return;c.imgs[i]=img;c.got++;c.pct=c.got/c.n;c.last=-1})}))}
   function pump(){while(busy<2&&queue.length){const [c,k]=queue.shift();if(c.gone)continue;busy++;
@@ -161,7 +162,7 @@ window.loadClip=(()=>{const ORDER=[0,2,1,3],KEEP=3,clips={};let queue=[],busy=0;
     const c={id,n,imgs:new Array(n),got:0,pct:0,ready:false,last:-1,used:performance.now(),cv,ctx:cv.getContext('2d',{alpha:false})};clips[id]=c;
     // the clip the visitor is looking at goes to the front of the line
     queue=ORDER.map(k=>[c,k]).concat(queue);evict();pump();
-    const p=new Image();p.src=`vid/${id}.webp`;p.decode().then(()=>{if(c.last<0)c.ctx.drawImage(p,0,0,cv.width,cv.height)},()=>{});return c}})();
+    const p=new Image();p.src=`vid/${id}.webp?v=${CLIPV[id]}`;p.decode().then(()=>{if(c.last<0)c.ctx.drawImage(p,0,0,cv.width,cv.height)},()=>{});return c}})();
 window.seekTo=(cv,c,f)=>{c.used=performance.now();const want=Math.round(Math.min(1,Math.max(0,f))*(c.n-1));let best=-1;
   for(let d=0;d<c.n;d++){if(c.imgs[want-d]){best=want-d;break}if(c.imgs[want+d]){best=want+d;break}}
   if(best<0||best===c.last)return;c.last=best;c.ctx.drawImage(c.imgs[best],0,0,cv.width,cv.height)};
