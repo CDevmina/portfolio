@@ -157,7 +157,7 @@ const APPS=[
  {id:'frontrow',n:'Front Row',d:'A cinema ticket site where two people can never buy the same seat. Pick one and everyone else watching that show sees it taken straight away.',h:'No double-booked seats.',c:'#f5c04a',bg:'#120818',glow:'#6a2fa8',
   did:'Built the React site and the Express API, with live seat holds in Redis and Socket.io. Deployed on Azure.',
   s:['React','Express','Socket.io','Redis','MongoDB','OpenAPI','Azure'],
-  notes:[[0,'Try it without signing up.','One click logs you in as a demo customer.'],[.25,'Pick a film and a showtime.','The same as any cinema site so far.'],[.66,'Choose a seat and it\'s yours for 10 minutes.','Anyone else looking at the same show sees it go grey at that moment, so nobody pays for a seat that\'s already gone.']],
+  notes:[[0,'Two people, same show, same moment.','Visitor A on the left, Visitor B on the right, both booking Interstellar at 9:15 PM.'],[.28,'A picks two seats.','On B\'s screen they turn red straight away: someone else is choosing them.'],[.44,'B tries one of them anyway.','It doesn\'t work. A has it for the next few minutes.'],[.6,'B picks two others.','Now A sees those go red. Nobody pays for a seat that\'s already gone.']],
   l:[['Open Front Row','https://icy-ground-0b3348300.3.azurestaticapps.net']]},
  {id:'docchat',n:'Doc chat',d:'A help-desk chatbot that answers customers from a company\'s own manuals and policies, and shows the exact line each answer came from.',h:'Answers with receipts.',c:'#8be0a0',bg:'#06110a',glow:'#1f6b3a',
   did:'Built the chat, the document search and the citation view. Runs on a small budget with rate limits and bot checks.',
