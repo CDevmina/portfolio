@@ -162,7 +162,7 @@ const APPS=[
  {id:'docchat',n:'Doc chat',d:'A help-desk chatbot that answers customers from a company\'s own manuals and policies, and shows the exact line each answer came from.',h:'Answers with receipts.',c:'#8be0a0',bg:'#06110a',glow:'#1f6b3a',
   did:'Built the chat, the document search and the citation view. Runs on a small budget with rate limits and bot checks.',
   s:['Next.js','Claude API','Citations','BM25 search','Streaming','Vercel'],
-  notes:[[0,'Five support documents, one question box.','Ask in plain words, or pick a suggested question.'],[.32,'It only answers from these.','If the documents don\'t cover a question, it says so instead of guessing.'],[.62,'Each claim points at a sentence.','Click a number in an answer and the source opens right here, highlighted.']],
+  notes:[[0,'Ask a question in plain words.','Here: how long is the battery covered by the warranty?'],[.32,'It reads the company\'s own documents first.','Only the passages that match the question. If the documents don\'t cover it, it says so instead of guessing.'],[.45,'The answer comes with numbered sources.','Every claim points at the sentence it came from.'],[.7,'Click a number to check it.','The source opens right beside the answer, with the quoted sentence highlighted.']],
   l:[['Open doc chat','https://doc-chat-black.vercel.app']]},
  {id:'tapiro',n:'Tapiro',d:'Online shops show everyone the same products. Tapiro learns what each shopper likes and puts those first, and the shopper decides what gets shared.',h:'A shop that knows what you like.',c:'#4fd1c5',bg:'#04110f',glow:'#126b62',
   did:'Built the API, the store dashboard, the ML service and a demo shop (Mercato) that uses it.',
