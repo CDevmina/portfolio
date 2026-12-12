@@ -148,8 +148,8 @@ private DefaultOAuth2AuthorizationRequestResolver pkceResolver(ClientRegistratio
    others fill in between. Scrolling always draws the nearest frame that has arrived, so the
    picture keeps moving while the rest loads. Nothing ever waits on a video seek.
    Only the three most recently watched clips stay in memory. */
-window.CLIPV={"docchat": "ce92e372", "frontrow": "20b09f93", "login": "4cfc0b5a", "slotted": "5dd3374e", "tapiro": "3ed14517"};
-window.FRAMES={"docchat": 146, "frontrow": 150, "login": 299, "slotted": 150, "tapiro": 150};
+window.CLIPV={"docchat": "7802cc24", "frontrow": "20b09f93", "login": "4cfc0b5a", "slotted": "5dd3374e", "tapiro": "3ed14517"};
+window.FRAMES={"docchat": 150, "frontrow": 150, "login": 299, "slotted": 150, "tapiro": 150};
 window.loadClip=(()=>{const ORDER=[0,2,1,3],KEEP=3,clips={};let queue=[],busy=0;
   async function pack(c,k){const j=await (await fetch(`seq/${c.id}-${k}.json?v=${CLIPV[c.id]}`)).json();
     await Promise.all(j.frames.map((b64,r)=>{const i=j.first+r*j.step,img=new Image();img.src='data:image/webp;base64,'+b64;
