@@ -150,6 +150,7 @@ const SERVICES=[
  {t:'AI chat over your documents',d:'A chatbot that answers only from your own files and shows the sentence each answer came from.',k:['Claude API','Citations','Search (BM25)','Next.js','Streaming'],p:['docchat']},
  {t:'Fixing an app an AI tool built',d:'Your app looks finished but anyone can open the admin page or the data lives in the browser. I find the holes and rebuild it properly.',k:['Next.js','Postgres','Drizzle','Auth.js','Security review'],p:['slotted']},
  {t:'Live, real-time features',d:'Seats, stock or status that update for everyone at once, with holds that expire on their own.',k:['Socket.io','Redis','Express','MongoDB','React'],p:['frontrow']},
+ {t:'Product pages your team can edit',d:'A fast, good-looking product page where every word lives in a CMS, so your team changes it without a developer or a redeploy.',k:['Next.js','Payload CMS','MongoDB','Vercel','Scroll animation'],p:['stint']},
  {t:'APIs and recommendations',d:'Documented REST APIs, API keys for other stores to plug in, and ML scoring that re-sorts a shop per shopper.',k:['Express','FastAPI','OpenAPI','Sentence Transformers','Auth0'],p:['tapiro']},
 ];
 /* APPS: n name, d one-line description, h headline, did what I did, s tech, notes [time, title, body], l links. */
@@ -179,6 +180,11 @@ const APPS=[
   s:['Next.js','Auth.js','Drizzle','Postgres','Vercel'],
   notes:[[0,'Before: it looks finished.','The kind of app AI builders produce in an afternoon.'],[.22,'But anyone can open the admin page.','Your role was stored in the browser, and passwords were shipped inside the site\'s code.'],[.45,'After: rebuilt properly.','Roles are checked on the server for every request, and classes can\'t be overbooked.'],[.68,'Every fix, written down.','What was wrong, how to see it yourself, and the code that fixes it.']],
   l:[['Open the rebuilt app','https://slotted-studio.vercel.app'],['See the before','https://slotted-before.vercel.app']]},
+ {id:'stint',n:'Stint',d:'A product page for Stint, a desk timer I designed: one dial, a ring of 60 lights and no app. Every word on the page is edited in a CMS.',h:'A product page, edited live.',c:'#ffb04a',bg:'#0d0905',glow:'#8a4a12',
+  did:'Designed the timer and the page, made the product renders in Blender, and built the site with Next.js and Payload CMS on Vercel and MongoDB Atlas.',
+  s:['Next.js','Payload CMS','MongoDB Atlas','TypeScript','Zod','Vercel'],
+  notes:[[0,'Scroll, and the dial turns.','The hero plays 40 frames of the timer as you scroll, and the ring of light fills to 25 minutes.'],[.27,'Each step gets its own photo.','Twist it, let the ring drain, flip it to pause.'],[.66,'Pick a finish.','Graphite, Silver or Sage. Like every word here, the finishes come from the CMS.'],[.86,'A real waitlist.','The email is checked the same way in the browser and on the server, then saved in MongoDB.']],
+  l:[['Open Stint','https://stint-beige.vercel.app'],['Source on GitHub','https://github.com/CDevmina/stint']]},
 ];
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const byId=Object.fromEntries(APPS.map(a=>[a.id,a]));
