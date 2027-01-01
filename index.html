@@ -179,6 +179,11 @@ const APPS=[
   s:['Next.js','Auth.js','Drizzle','Postgres','Vercel'],
   notes:[[0,'Before: it looks finished.','The kind of app AI builders produce in an afternoon.'],[.22,'But anyone can open the admin page.','Your role was stored in the browser, and passwords were shipped inside the site\'s code.'],[.45,'After: rebuilt properly.','Roles are checked on the server for every request, and classes can\'t be overbooked.'],[.68,'Every fix, written down.','What was wrong, how to see it yourself, and the code that fixes it.']],
   l:[['Open the rebuilt app','https://slotted-studio.vercel.app'],['See the before','https://slotted-before.vercel.app']]},
+ {id:'nought',n:'Nought',d:'A product page for a smart ring I made up. You scroll, and the ring turns, comes apart into four layers and closes again.',h:'A ring you open by scrolling.',c:'#b9c2cc',bg:'#0b0c0e',glow:'#3a3f46',
+  did:'Modelled the ring in Blender, rendered every frame, and wrote the page in plain JavaScript with no framework.',
+  s:['JavaScript','Canvas','CSS','Blender','Python'],
+  notes:[[0,'The o in the name is the ring.','It rolls out of the word as you start to scroll.'],[.3,'Four layers.','Shell, battery, circuit and liner, each named as it comes out.'],[.66,'The lights go down.','The sensors come on, and a night of sleep is drawn around the ring on a clock face.'],[.85,'Pick a finish.','Drag the ring to turn it in bare titanium, soot or sand.']],
+  l:[['Open Nought','https://nought-ring.vercel.app'],['Source on GitHub','https://github.com/CDevmina/nought']]},
 ];
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const byId=Object.fromEntries(APPS.map(a=>[a.id,a]));
