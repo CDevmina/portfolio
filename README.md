@@ -16,6 +16,7 @@ The apps, in the order they appear:
 | `tapiro` | Tapiro, a shop re-sorting its products from a shopper's profile | [Tapiro](https://github.com/CDevmina/Tapiro) |
 | `login` | Gatehouse, Google sign-in and an API that trusts its tokens | [gatehouse](https://github.com/CDevmina/gatehouse) |
 | `slotted` | Slotted, a broken booking app and its rebuilt version | [ai-app-rescue](https://github.com/CDevmina/ai-app-rescue) |
+| `nought` | Nought, a made-up smart ring that opens as you scroll | [nought](https://github.com/CDevmina/nought) |
 
 ![The Front Row section halfway through its clip](docs/img/frontrow-scene.webp)
 
